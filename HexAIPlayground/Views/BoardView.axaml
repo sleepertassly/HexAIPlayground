@@ -1,0 +1,115 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:views="clr-namespace:HexAIPlayground.Views"
+             xmlns:vm="clr-namespace:HexAIPlayground.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="720"
+             x:Class="HexAIPlayground.Views.BoardView"
+             x:DataType="vm:BoardViewModel">
+	<Design.DataContext>
+		<vm:BoardViewModel/>
+	</Design.DataContext>
+	<UserControl.Resources>
+		<views:BoardSideToBoolConverter x:Key="SideConverter"/>
+	</UserControl.Resources>
+	<Viewbox Stretch="Uniform">
+		<ItemsControl ItemsSource="{Binding BoardElements}">
+			<ItemsControl.ItemsPanel>
+				<ItemsPanelTemplate>
+					<Canvas Width="{Binding BoardWidth}" Height="{Binding BoardHeight}" />
+				</ItemsPanelTemplate>
+			</ItemsControl.ItemsPanel>
+			<ItemsControl.ItemContainerTheme>
+				<ControlTheme x:DataType="vm:ICanvasPosition" TargetType="ContentPresenter">
+					<Setter Property="Canvas.Left" Value="{Binding CanvasX}" />
+					<Setter Property="Canvas.Top" Value="{Binding CanvasY}" />
+				</ControlTheme>
+			</ItemsControl.ItemContainerTheme>
+			<ItemsControl.DataTemplates>
+				<DataTemplate x:DataType="vm:CellViewModel">
+					<Panel>
+						<Polygon
+							Classes="hex-cell"
+							Points="{Binding CellPoints}"
+							PointerEntered="Polygon_PointerEntered"
+							PointerExited="Polygon_PointerExited"
+							PointerPressed="Polygon_PointerPressed">
+						</Polygon>
+						<Polygon
+							Classes="hex-inner-cell"
+							Fill="{Binding PlayerBrush}"
+							Points="{Binding InnerCellPoints}"
+							PointerEntered="Polygon_PointerEntered"
+							PointerExited="Polygon_PointerExited"
+							PointerPressed="Polygon_PointerPressed">
+						</Polygon>
+					</Panel>
+				</DataTemplate>
+				<DataTemplate x:DataType="vm:BoardSideViewModel">
+					<Polyline
+						Classes="board-side"
+						Classes.red="{Binding Side, Converter={StaticResource SideConverter}, ConverterParameter=Red}"
+						Classes.blue="{Binding Side, Converter={StaticResource SideConverter}, ConverterParameter=Blue}"
+						Classes.red-and-blue-flat="{Binding Side, Converter={StaticResource SideConverter}, ConverterParameter=RedAndBlueFlat}"
+						Classes.blue-and-red-flat="{Binding Side, Converter={StaticResource SideConverter}, ConverterParameter=BlueAndRedFlat}"
+						Classes.red-and-blue-point="{Binding Side, Converter={StaticResource SideConverter}, ConverterParameter=RedAndBluePoint}"
+						Classes.blue-and-red-point="{Binding Side, Converter={StaticResource SideConverter}, ConverterParameter=BlueAndRedPoint}"
+						Points="{Binding Points}">
+						<Polyline.Styles>
+							<Style Selector="Polyline.red">
+								<Setter Property="Stroke" Value="{DynamicResource RedBrush}" />
+							</Style>
+							<Style Selector="Polyline.blue">
+								<Setter Property="Stroke" Value="{DynamicResource BlueBrush}" />
+							</Style>
+							<Style Selector="Polyline.red-and-blue-flat">
+								<Setter Property="Stroke">
+									<Setter.Value>
+										<LinearGradientBrush StartPoint="-25, 0" EndPoint="25,0">
+											<GradientStop Color="{DynamicResource RedColor}" Offset="0"/>
+											<GradientStop Color="{DynamicResource BlueColor}" Offset="1"/>
+										</LinearGradientBrush>
+									</Setter.Value>
+								</Setter>
+							</Style>
+							<Style Selector="Polyline.blue-and-red-flat">
+								<Setter Property="Stroke">
+									<Setter.Value>
+										<LinearGradientBrush StartPoint="25, 0" EndPoint="-25,0">
+											<GradientStop Color="{DynamicResource RedColor}" Offset="0"/>
+											<GradientStop Color="{DynamicResource BlueColor}" Offset="1"/>
+										</LinearGradientBrush>
+									</Setter.Value>
+								</Setter>
+							</Style>
+							<Style Selector="Polyline.red-and-blue-point">
+								<Setter Property="Stroke">
+									<Setter.Value>
+										<LinearGradientBrush StartPoint="0,-25" EndPoint="0,25">
+											<GradientStop Color="{DynamicResource RedColor}" Offset="0"/>
+											<GradientStop Color="{DynamicResource BlueColor}" Offset="1"/>
+										</LinearGradientBrush>
+									</Setter.Value>
+								</Setter>
+							</Style>
+							<Style Selector="Polyline.blue-and-red-point">
+								<Setter Property="Stroke">
+									<Setter.Value>
+										<LinearGradientBrush StartPoint="0,25" EndPoint="0,-25">
+											<GradientStop Color="{DynamicResource RedColor}" Offset="0"/>
+											<GradientStop Color="{DynamicResource BlueColor}" Offset="1"/>
+										</LinearGradientBrush>
+									</Setter.Value>
+								</Setter>
+							</Style>
+						</Polyline.Styles>
+					</Polyline>
+				</DataTemplate>
+				<DataTemplate x:DataType="vm:CellHeaderViewModel">
+					<TextBlock Text="{Binding Text}" FontSize="{Binding FontSize}" />
+				</DataTemplate>
+			</ItemsControl.DataTemplates>
+		</ItemsControl>
+	</Viewbox>
+</UserControl>
