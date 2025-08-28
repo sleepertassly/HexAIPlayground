@@ -46,7 +46,7 @@
 						</Polygon>
 					</Panel>
 				</DataTemplate>
-				<DataTemplate x:DataType="vm:BoardSideViewModel">
+				<DataTemplate x:DataType="vm:BoardEdgeViewModel">
 					<Polyline
 						Classes="board-side"
 						Classes.red="{Binding Side, Converter={StaticResource SideConverter}, ConverterParameter=Red}"
@@ -66,7 +66,7 @@
 							<Style Selector="Polyline.red-and-blue-flat">
 								<Setter Property="Stroke">
 									<Setter.Value>
-										<LinearGradientBrush StartPoint="-25, 0" EndPoint="25,0">
+										<LinearGradientBrush StartPoint="-50, 0" EndPoint="50,0">
 											<GradientStop Color="{DynamicResource RedColor}" Offset="0"/>
 											<GradientStop Color="{DynamicResource BlueColor}" Offset="1"/>
 										</LinearGradientBrush>
@@ -76,7 +76,7 @@
 							<Style Selector="Polyline.blue-and-red-flat">
 								<Setter Property="Stroke">
 									<Setter.Value>
-										<LinearGradientBrush StartPoint="25, 0" EndPoint="-25,0">
+										<LinearGradientBrush StartPoint="50, 0" EndPoint="-50,0">
 											<GradientStop Color="{DynamicResource RedColor}" Offset="0"/>
 											<GradientStop Color="{DynamicResource BlueColor}" Offset="1"/>
 										</LinearGradientBrush>
@@ -86,7 +86,7 @@
 							<Style Selector="Polyline.red-and-blue-point">
 								<Setter Property="Stroke">
 									<Setter.Value>
-										<LinearGradientBrush StartPoint="0,-25" EndPoint="0,25">
+										<LinearGradientBrush StartPoint="0,-50" EndPoint="0,50">
 											<GradientStop Color="{DynamicResource RedColor}" Offset="0"/>
 											<GradientStop Color="{DynamicResource BlueColor}" Offset="1"/>
 										</LinearGradientBrush>
@@ -96,7 +96,7 @@
 							<Style Selector="Polyline.blue-and-red-point">
 								<Setter Property="Stroke">
 									<Setter.Value>
-										<LinearGradientBrush StartPoint="0,25" EndPoint="0,-25">
+										<LinearGradientBrush StartPoint="0,50" EndPoint="0,-50">
 											<GradientStop Color="{DynamicResource RedColor}" Offset="0"/>
 											<GradientStop Color="{DynamicResource BlueColor}" Offset="1"/>
 										</LinearGradientBrush>
@@ -106,8 +106,8 @@
 						</Polyline.Styles>
 					</Polyline>
 				</DataTemplate>
-				<DataTemplate x:DataType="vm:CellHeaderViewModel">
-					<TextBlock Text="{Binding Text}" FontSize="{Binding FontSize}" />
+				<DataTemplate x:DataType="vm:BoardEdgeLabelViewModel">
+					<TextBlock Classes="cell-header" Text="{Binding Text}" FontSize="{Binding FontSize}" />
 				</DataTemplate>
 			</ItemsControl.DataTemplates>
 		</ItemsControl>

@@ -3,13 +3,13 @@
 namespace HexAIPlayground.ViewModels;
 
 /// <summary>
-/// Provides geometry calculations for positioning cells on a rhombus-shaped hexagonal board.
-/// The board is defined by its size, which is the number of cells along one axis of the rhombus
-/// (e.g., a board size of 9 represents a 9×9 matrix of hexagonal cells).
-/// This helper calculates hex cell dimensions, spacing, and board extents
+/// Provides geometry calculations for positioning hexagonal cells
+/// on a rhombus-shaped Hex board.
+/// The board is defined by its size (number of cells along one axis).
+/// This helper calculates cell dimensions, spacing, and board extents
 /// for rendering the board within a display area.
 /// </summary>
-public class BoardLayout
+public class BoardGeometry
 {
     /// <summary>
     /// Square root of 3, used for hexagonal geometry.
@@ -41,7 +41,7 @@ public class BoardLayout
     /// </summary>
     public const double HexVerticalStep = Sqrt3 / 2 * HexSideLength;
 
-    private const double SideLabelOffset = 50;
+    private const double EdgeLabelOffset = 50;
 
     private int _boardSize;
 
@@ -66,12 +66,12 @@ public class BoardLayout
     /// <summary>
     /// Gets the total width of the board (including label offset).
     /// </summary>
-    public double BoardWidth => (3 * BoardSize - 1) * HexSideLength + SideLabelOffset;  //  2640;
+    public double BoardWidth => (3 * BoardSize - 1) * HexSideLength + EdgeLabelOffset;  //  2640;
 
     /// <summary>
     /// Gets the total height of the board (including label offset).
     /// </summary>
-    public double BoardHeight => BoardSize * HexHeight + SideLabelOffset;
+    public double BoardHeight => BoardSize * HexHeight + EdgeLabelOffset;
 
     /// <summary>
     /// Gets the six corner points of a hexagon, relative to its top-left bounding box.

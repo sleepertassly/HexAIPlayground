@@ -40,11 +40,11 @@ public class CellViewModel : ReactiveObject, ICanvasPosition
 
     public const int FontSize = 36;
 
-    public AvaloniaList<Point> CellPoints { get; } = [.. BoardLayout.HexPoints.Select(static p => new Point(p.X, p.Y))];
-    public AvaloniaList<Point> InnerCellPoints { get; } = [.. BoardLayout.HexPoints.Select(static p => {
+    public AvaloniaList<Point> CellPoints { get; } = [.. BoardGeometry.HexPoints.Select(static p => new Point(p.X, p.Y))];
+    public AvaloniaList<Point> InnerCellPoints { get; } = [.. BoardGeometry.HexPoints.Select(static p => {
         double scale = 0.75;
-        double centerX = BoardLayout.HexSideLength;
-        double centerY = BoardLayout.HexHeight / 2;
+        double centerX = BoardGeometry.HexSideLength;
+        double centerY = BoardGeometry.HexHeight / 2;
         return new Point((p.X - centerX) * scale + centerX, (p.Y - centerY) * scale + centerY); 
     })];
 

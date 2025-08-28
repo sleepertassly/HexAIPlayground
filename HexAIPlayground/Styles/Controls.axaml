@@ -58,10 +58,13 @@
 		<Setter Property="StrokeThickness" Value="15"/>
 	</Style>
 	<Style x:SetterTargetType="Polygon" Selector=".hex-cell">
-		<Setter Property="Stroke" Value="Black"/>
+		<Setter Property="Stroke" Value="{DynamicResource LineBrush}"/>
 		<Setter Property="StrokeThickness" Value="6"/>
 	</Style>
 	<Style x:SetterTargetType="Polygon" Selector=".hex-inner-cell">
 		<Setter Property="Opacity" Value="0.1"/>
+	</Style>
+	<Style x:SetterTargetType="TextBlock" Selector=".cell-header">
+		<Setter Property="FontWeight" Value="Bold"/>
 	</Style>
 </Styles>

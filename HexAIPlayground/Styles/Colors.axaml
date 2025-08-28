@@ -10,6 +10,7 @@
 			<SolidColorBrush x:Key="RedBrush" Color="{StaticResource RedColor}"/>
 			<SolidColorBrush x:Key="EmptyBrush" Color="#E6E9E1"/>
 			<SolidColorBrush x:Key="BackgroundBrush" Color="#F5F5F2"/>
+			<SolidColorBrush x:Key="LineBrush" Color="Gray"/>
 		</ResourceDictionary>
 		<ResourceDictionary x:Key='Dark'>
 			<!-- Dark Colors -->
@@ -20,6 +21,7 @@
 			<SolidColorBrush x:Key="RedBrush" Color="{StaticResource RedColor}"/>
 			<SolidColorBrush x:Key="EmptyBrush" Color="#2E2E2E"/>
 			<SolidColorBrush x:Key="BackgroundBrush" Color="#1E1E1E"/>
+			<SolidColorBrush x:Key="LineBrush" Color="Black"/>
 		</ResourceDictionary>
 	</ResourceDictionary.ThemeDictionaries>
 </ResourceDictionary>
