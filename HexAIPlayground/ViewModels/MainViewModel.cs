@@ -1,6 +1,8 @@
-﻿namespace HexAIPlayground.ViewModels;
+﻿using ReactiveUI;
 
-public class MainViewModel : ViewModelBase
+namespace HexAIPlayground.ViewModels;
+
+public class MainViewModel : ReactiveObject
 {
     public BoardViewModel Board { get; } = new();
 }

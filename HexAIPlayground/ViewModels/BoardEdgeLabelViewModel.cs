@@ -27,4 +27,3 @@ public class BoardEdgeLabelViewModel : ReactiveObject, ICanvasPosition
     /// </summary>
     public required string Text { get; init; }
 }
-

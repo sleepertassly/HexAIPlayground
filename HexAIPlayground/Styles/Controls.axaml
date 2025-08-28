@@ -2,7 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 	
 	<Design.PreviewWith>
-		<Border Padding="20" Background="{DynamicResource BackgroundBrush}">
+		<Border Padding="20" Background="{DynamicResource BoardBackgroundBrush}">
 			<!-- Add Controls for Previewer Here -->
 			<Canvas Width="200" Height="183">
 				<Polygon
@@ -12,24 +12,24 @@
 				<Polygon
 					Classes="hex-inner-cell"
 					Points="62.5,21.6506 137.5,21.6506 175,86.6025 137.5,151.5544 62.5,151.5544 25,86.6025"
-					Fill="{DynamicResource BlueBrush}">
+					Fill="{DynamicResource PlayerBlueBrush}">
 				</Polygon>
 				<Polyline
 					Classes="board-side"
 					Points="0,86.6025, 50,0 150,0 200,86.6025"
-					Stroke="{DynamicResource RedBrush}"/>
+					Stroke="{DynamicResource PlayerRedBrush}"/>
 				<Polyline
 					Classes="board-side"
 					Points="200,86.6025 150,173.205 50,173.205 0,86.6025"
-					Stroke="{DynamicResource BlueBrush}"/>
+					Stroke="{DynamicResource PlayerBlueBrush}"/>
 				<!-- Gradient for the corner -->
 				<Polyline
 					Points="50,173.205 0,86.6025 50,0"
 					StrokeThickness="15">
 					<Polyline.Stroke>
 						<LinearGradientBrush StartPoint="0,85.6025" EndPoint="0,87.6025">
-							<GradientStop Color="{DynamicResource RedColor}" Offset="0"/>
-							<GradientStop Color="{DynamicResource BlueColor}" Offset="1"/>
+							<GradientStop Color="{DynamicResource PlayerRedColor}" Offset="0"/>
+							<GradientStop Color="{DynamicResource PlayerBlueColor}" Offset="1"/>
 						</LinearGradientBrush>
 					</Polyline.Stroke>
 				</Polyline>
@@ -38,8 +38,8 @@
 					StrokeThickness="15">
 					<Polyline.Stroke>
 						<LinearGradientBrush StartPoint="0,85.6025" EndPoint="0,87.6025">
-							<GradientStop Color="{DynamicResource RedColor}" Offset="0"/>
-							<GradientStop Color="{DynamicResource BlueColor}" Offset="1"/>
+							<GradientStop Color="{DynamicResource PlayerRedColor}" Offset="0"/>
+							<GradientStop Color="{DynamicResource PlayerBlueColor}" Offset="1"/>
 						</LinearGradientBrush>
 					</Polyline.Stroke>
 				</Polyline>
@@ -49,16 +49,16 @@
 
 	<!-- Add Styles Here -->
 	<Style x:SetterTargetType="Polyline" Selector=".red-player">
-		<Setter Property="Stroke" Value="{DynamicResource RedBrush}"/>
+		<Setter Property="Stroke" Value="{DynamicResource PlayerRedBrush}"/>
 	</Style>
 	<Style x:SetterTargetType="UserControl" Selector=".board">
-		<Setter Property="Background" Value="{DynamicResource EmptyBrush}"/>
+		<Setter Property="Background" Value="{DynamicResource CellBackgroundBrush}"/>
 	</Style>
 	<Style x:SetterTargetType="Polyline" Selector=".board-side">
 		<Setter Property="StrokeThickness" Value="15"/>
 	</Style>
 	<Style x:SetterTargetType="Polygon" Selector=".hex-cell">
-		<Setter Property="Stroke" Value="{DynamicResource LineBrush}"/>
+		<Setter Property="Stroke" Value="{DynamicResource CellBorderBrush}"/>
 		<Setter Property="StrokeThickness" Value="6"/>
 	</Style>
 	<Style x:SetterTargetType="Polygon" Selector=".hex-inner-cell">

@@ -58,17 +58,17 @@
 						Points="{Binding Points}">
 						<Polyline.Styles>
 							<Style Selector="Polyline.red">
-								<Setter Property="Stroke" Value="{DynamicResource RedBrush}" />
+								<Setter Property="Stroke" Value="{DynamicResource PlayerRedBrush}" />
 							</Style>
 							<Style Selector="Polyline.blue">
-								<Setter Property="Stroke" Value="{DynamicResource BlueBrush}" />
+								<Setter Property="Stroke" Value="{DynamicResource PlayerBlueBrush}" />
 							</Style>
 							<Style Selector="Polyline.red-and-blue-flat">
 								<Setter Property="Stroke">
 									<Setter.Value>
 										<LinearGradientBrush StartPoint="-50, 0" EndPoint="50,0">
-											<GradientStop Color="{DynamicResource RedColor}" Offset="0"/>
-											<GradientStop Color="{DynamicResource BlueColor}" Offset="1"/>
+											<GradientStop Color="{DynamicResource PlayerRedColor}" Offset="0"/>
+											<GradientStop Color="{DynamicResource PlayerBlueColor}" Offset="1"/>
 										</LinearGradientBrush>
 									</Setter.Value>
 								</Setter>
@@ -77,8 +77,8 @@
 								<Setter Property="Stroke">
 									<Setter.Value>
 										<LinearGradientBrush StartPoint="50, 0" EndPoint="-50,0">
-											<GradientStop Color="{DynamicResource RedColor}" Offset="0"/>
-											<GradientStop Color="{DynamicResource BlueColor}" Offset="1"/>
+											<GradientStop Color="{DynamicResource PlayerRedColor}" Offset="0"/>
+											<GradientStop Color="{DynamicResource PlayerBlueColor}" Offset="1"/>
 										</LinearGradientBrush>
 									</Setter.Value>
 								</Setter>
@@ -87,8 +87,8 @@
 								<Setter Property="Stroke">
 									<Setter.Value>
 										<LinearGradientBrush StartPoint="0,-50" EndPoint="0,50">
-											<GradientStop Color="{DynamicResource RedColor}" Offset="0"/>
-											<GradientStop Color="{DynamicResource BlueColor}" Offset="1"/>
+											<GradientStop Color="{DynamicResource PlayerRedColor}" Offset="0"/>
+											<GradientStop Color="{DynamicResource PlayerBlueColor}" Offset="1"/>
 										</LinearGradientBrush>
 									</Setter.Value>
 								</Setter>
@@ -97,8 +97,8 @@
 								<Setter Property="Stroke">
 									<Setter.Value>
 										<LinearGradientBrush StartPoint="0,50" EndPoint="0,-50">
-											<GradientStop Color="{DynamicResource RedColor}" Offset="0"/>
-											<GradientStop Color="{DynamicResource BlueColor}" Offset="1"/>
+											<GradientStop Color="{DynamicResource PlayerRedColor}" Offset="0"/>
+											<GradientStop Color="{DynamicResource PlayerBlueColor}" Offset="1"/>
 										</LinearGradientBrush>
 									</Setter.Value>
 								</Setter>

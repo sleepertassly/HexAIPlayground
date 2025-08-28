@@ -3,25 +3,25 @@
 	<ResourceDictionary.ThemeDictionaries>
 		<ResourceDictionary x:Key='Light'>
 			<!-- Light Colors -->
-			<Color x:Key="BlueColor">#1F6CA3</Color>
-			<Color x:Key="RedColor">#DB5020</Color>
+			<Color x:Key="PlayerBlueColor">#1F6CA3</Color>
+			<Color x:Key="PlayerRedColor">#DB5020</Color>
 			<!-- Light Brushes -->
-			<SolidColorBrush x:Key="BlueBrush" Color="{StaticResource BlueColor}"/>
-			<SolidColorBrush x:Key="RedBrush" Color="{StaticResource RedColor}"/>
-			<SolidColorBrush x:Key="EmptyBrush" Color="#E6E9E1"/>
-			<SolidColorBrush x:Key="BackgroundBrush" Color="#F5F5F2"/>
-			<SolidColorBrush x:Key="LineBrush" Color="Gray"/>
+			<SolidColorBrush x:Key="PlayerBlueBrush" Color="{StaticResource PlayerBlueColor}"/>
+			<SolidColorBrush x:Key="PlayerRedBrush" Color="{StaticResource PlayerRedColor}"/>
+			<SolidColorBrush x:Key="CellBackgroundBrush" Color="#E6E9E1"/>
+			<SolidColorBrush x:Key="CellBorderBrush" Color="#B0B0B0"/>
+			<SolidColorBrush x:Key="BoardBackgroundBrush" Color="#F5F5F2"/>
 		</ResourceDictionary>
 		<ResourceDictionary x:Key='Dark'>
 			<!-- Dark Colors -->
-			<Color x:Key="BlueColor">#3FA0E0</Color>
-			<Color x:Key="RedColor">#FF7145</Color>
+			<Color x:Key="PlayerBlueColor">#3FA0E0</Color>
+			<Color x:Key="PlayerRedColor">#FF7145</Color>
 			<!-- Dark Brushes -->
-			<SolidColorBrush x:Key="BlueBrush" Color="{StaticResource BlueColor}"/>
-			<SolidColorBrush x:Key="RedBrush" Color="{StaticResource RedColor}"/>
-			<SolidColorBrush x:Key="EmptyBrush" Color="#2E2E2E"/>
-			<SolidColorBrush x:Key="BackgroundBrush" Color="#1E1E1E"/>
-			<SolidColorBrush x:Key="LineBrush" Color="Black"/>
+			<SolidColorBrush x:Key="PlayerBlueBrush" Color="{StaticResource PlayerBlueColor}"/>
+			<SolidColorBrush x:Key="PlayerRedBrush" Color="{StaticResource PlayerRedColor}"/>
+			<SolidColorBrush x:Key="CellBackgroundBrush" Color="#2E2E2E"/>
+			<SolidColorBrush x:Key="CellBorderBrush" Color="Black"/>
+			<SolidColorBrush x:Key="BoardBackgroundBrush" Color="#1E1E1E"/>
 		</ResourceDictionary>
 	</ResourceDictionary.ThemeDictionaries>
 </ResourceDictionary>
